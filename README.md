@@ -288,3 +288,25 @@ Only the app publishes a port (`5500`). MongoDB stays reachable only from inside
 - **Cause:** Compose started both containers at the same time. Mongo was running, but the replica set was not initialized yet, so the app found no primary server, gave up after 30 seconds, and exited. A container stops when its main process stops.
 - **Fix:** Initialized the replica set, then ran `docker compose up -d` again, which starts only the stopped service.
 - **Next step:** Add a health check and a restart policy so the app waits for the database or restarts automatically.
+
+## Testing on a fresh clone
+
+The goal: anyone who clones this repository can run the whole app
+with one command only. All the setup lives in compose.yaml, so there
+is no extra work for the user.
+
+I needed to test it through the eyes of a new user, with an empty
+volume: will everything work smoothly or not? So I cloned the
+repository into a new directory and ran it there. Everything worked:
+the app waited for the database until it was healthy, then started.
+
+## Problem 7: "Up" is not "ready"
+
+I faced a problem with startup order. In the first version, my app
+tried to connect to the database, but then it shut down. The reason:
+"Up" only means the container is running. It does not mean the
+replica set exists or the primary is already elected.
+
+So I wrote a definition of "healthy" in compose.yaml. Now my app
+waits for the database until it is healthy, and then it starts.
+This ensures the correct startup order between the containers.
