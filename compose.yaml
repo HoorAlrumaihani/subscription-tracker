@@ -12,6 +12,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
   myApp:
     build: .
     image: subscription-tracker
@@ -24,6 +25,7 @@ services:
     depends_on:
       dbMongo: 
         condition: service_healthy
+    restart: unless-stopped
 networks:
   firstNetwork:
 
