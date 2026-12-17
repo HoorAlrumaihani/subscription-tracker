@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
@@ -8,6 +8,12 @@ RUN npm install --omit=dev
 
 COPY . .
 
-EXPOSE 5500
+FROM gcr.io/distroless/nodejs22-debian13 
 
-CMD ["node", "app.js"]
+WORKDIR /app
+
+COPY --from=build /app /app
+
+EXPOSE 5500 
+
+CMD ["app.js"]
