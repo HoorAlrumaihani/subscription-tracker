@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
   myApp:
     build: .
-    image: subscription-tracker
+    image: hooralrumaihani/subscription-tracker:1.0.0
     container_name: myApp
     networks:
       - firstNetwork
