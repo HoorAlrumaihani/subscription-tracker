@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: subscription-tracker
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: subscription-tracker.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: subscription-tracker
+                port:
+                  number: 80
