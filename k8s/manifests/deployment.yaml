@@ -19,3 +19,6 @@ spec:
           image: hooralrumaihani/subscription-tracker:1.0.0
           ports:
             - containerPort: 5500
+          envFrom:
+            - secretRef:
+                name: subscription-tracker-env
